@@ -64,6 +64,16 @@ def build_parser() -> argparse.ArgumentParser:
         default=[],
         help="Cookie no formato key=value (pode repetir).",
     )
+    parser.add_argument(
+        "--send-invites",
+        action="store_true",
+        help="Enviar convites de conexão para os usernames informados.",
+    )
+    parser.add_argument(
+        "--invite-message",
+        default="",
+        help="Mensagem opcional para convite (nota).",
+    )
     return parser
 
 
@@ -92,7 +102,14 @@ def main() -> None:
     if not usernames and not company_slugs:
         raise SystemExit("Informe --usernames e/ou --companies.")
 
-    run_pipeline(usernames, company_slugs, cookies)
+    invite_message = args.invite_message.strip() or None
+    run_pipeline(
+        usernames,
+        company_slugs,
+        cookies,
+        send_invites=args.send_invites,
+        invite_message=invite_message,
+    )
 
 
 if __name__ == "__main__":

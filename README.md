@@ -21,6 +21,7 @@ Projeto em Python para automação de coleta de leads via LinkedIn usando Playwr
 - Playwright
 - BeautifulSoup4
 - dependency-injector
+- ttkbootstrap
 
 Instalação (exemplo):
 ```bash
@@ -40,6 +41,11 @@ python -m app.cli --usernames johndoe,janedoe --companies google,microsoft --coo
 Exemplo com cookies via JSON:
 ```bash
 python -m app.cli --usernames johndoe --cookies-json ./cookies.json
+```
+
+Enviar convites com nota (opcional):
+```bash
+python -m app.cli --usernames johndoe --cookies-json ./cookies.json --send-invites --invite-message "Olá, gostaria de me conectar."
 ```
 
 ### 2) Pipeline de coleta (via script)
@@ -83,6 +89,18 @@ async def main():
 asyncio.run(main())
 ```
 
+### 4) Interface gráfica (GUI)
+Execute a interface:
+```bash
+python -m app.gui
+```
+
+Na GUI você consegue:
+- Informar usernames/companies
+- Carregar cookies via JSON ou campos
+- Salvar presets
+- (Opcional) enviar convites com nota
+
 ## Makefile (execução rápida)
 
 Instala dependências e o Chromium do Playwright:
@@ -105,6 +123,16 @@ Somente empresas:
 make run-companies companies=google,microsoft cookies=./cookies.json
 ```
 
+Executar GUI:
+```bash
+python -m app.gui
+```
+
+Ou via Makefile:
+```bash
+make gui
+```
+
 ## Configuração
 Variáveis de ambiente disponíveis (opcionais):
 - `SCRAPER_USER_AGENT`
@@ -112,17 +140,26 @@ Variáveis de ambiente disponíveis (opcionais):
 - `POST_LOAD_WAIT_MS`
 - `OUTPUT_DIR`
 
+## Como obter cookies do LinkedIn
+
+1) Abra o LinkedIn e faça login.
+2) Pressione `F12` para abrir as DevTools.
+3) Vá em `Application` (ou “Aplicativo”).
+4) No menu à esquerda: `Storage` → `Cookies` → `https://www.linkedin.com`.
+5) Copie os valores de `li_at` e `JSESSIONID`.
+
+Crie um arquivo `cookies.json` com este formato:
+```json
+{
+  "li_at": "SEU_VALOR_AQUI",
+  "JSESSIONID": "SEU_VALOR_AQUI"
+}
+```
+
 ## Observações importantes
 - O scraping do LinkedIn **depende de cookies válidos**.
 - Em grandes volumes, pode haver bloqueios/captchas.
 - Verifique termos de uso e legislação local antes de automatizar em escala.
-
-## Roadmap sugerido
-- CLI de execução com parâmetros
-- Persistência em SQLite/Postgres
-- Normalização e enriquecimento de dados
-- Scheduler e fila de execução
+- Envios automáticos de convite/mensagem podem aumentar risco de bloqueio.
 
 ---
-
-Se quiser, posso adicionar validação de cookies, detecção de captcha e um modo de reautenticação assistida.

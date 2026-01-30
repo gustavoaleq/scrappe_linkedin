@@ -13,8 +13,11 @@ run-usernames:
 run-companies:
 	$(PY) -m app.cli --companies $(companies) --cookies-json $(cookies)
 
+gui:
+	$(PY) -m app.gui
+
 help:
-	@echo "Targets: install, run, run-usernames, run-companies"
+	@echo "Targets: install, run, run-usernames, run-companies, gui"
 	@echo "Usage examples:"
 	@echo "  make run usernames=johndoe,janedoe companies=google cookies=./cookies.json"
 	@echo "  make run-usernames usernames=johndoe cookies=./cookies.json"

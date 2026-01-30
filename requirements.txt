@@ -1,3 +1,4 @@
 playwright>=1.41.0
 beautifulsoup4>=4.12.0
 dependency-injector>=4.41.0
+ttkbootstrap>=1.10.1

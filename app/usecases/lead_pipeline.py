@@ -38,6 +38,23 @@ class LeadPipeline:
 
         self.storage.save(collected)
 
+    async def send_connection_requests(
+        self,
+        vanity_names: Iterable[str],
+        *,
+        cookies: dict[str, str],
+        message: str | None = None,
+    ) -> None:
+        connector = self.container.connect_linkedin_user_profile()
+
+        for vanity_name in vanity_names:
+            await connector.execute(
+                vanity_name=vanity_name,
+                message=message,
+                user_agent=self.settings.user_agent,
+                cookies=cookies,
+            )
+
     async def run_company_pages(self, company_slugs: Iterable[str], *, cookies: dict[str, str]) -> None:
         scraper = self.container.scrape_linkedin_company_page()
         collected = []
