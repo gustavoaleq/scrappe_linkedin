@@ -4,6 +4,7 @@ import os
 from typing import Iterable
 
 from app.orchestrator.pipeline import run_pipeline
+from app.utils.linkedin_urls import parse_urls
 
 
 def _split_csv(value: str) -> list[str]:
@@ -65,6 +66,11 @@ def build_parser() -> argparse.ArgumentParser:
         help="Cookie no formato key=value (pode repetir).",
     )
     parser.add_argument(
+        "--urls-file",
+        default="",
+        help="Arquivo .txt com URLs do LinkedIn (uma por linha).",
+    )
+    parser.add_argument(
         "--send-invites",
         action="store_true",
         help="Enviar convites de conexão para os usernames informados.",
@@ -83,6 +89,12 @@ def main() -> None:
 
     usernames = _split_csv(args.usernames)
     company_slugs = _split_csv(args.companies)
+    if args.urls_file:
+        with open(args.urls_file, "r", encoding="utf-8") as handle:
+            urls = [line.strip() for line in handle.readlines() if line.strip()]
+        file_usernames, file_companies = parse_urls(urls)
+        usernames.extend(file_usernames)
+        company_slugs.extend(file_companies)
 
     cookies: dict[str, str] = {}
     if args.cookies_json:
@@ -100,7 +112,7 @@ def main() -> None:
         )
 
     if not usernames and not company_slugs:
-        raise SystemExit("Informe --usernames e/ou --companies.")
+        raise SystemExit("Informe --usernames e/ou --companies, ou --urls-file.")
 
     invite_message = args.invite_message.strip() or None
     run_pipeline(

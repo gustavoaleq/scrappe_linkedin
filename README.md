@@ -48,6 +48,11 @@ Enviar convites com nota (opcional):
 python -m app.cli --usernames johndoe --cookies-json ./cookies.json --send-invites --invite-message "Olá, gostaria de me conectar."
 ```
 
+Usar arquivo de URLs:
+```bash
+python -m app.cli --urls-file ./samples/urls.txt --cookies-json ./cookies.json
+```
+
 ### 2) Pipeline de coleta (via script)
 Crie um script simples (ex.: `run_pipeline.py`):
 ```python
@@ -100,6 +105,7 @@ Na GUI você consegue:
 - Carregar cookies via JSON ou campos
 - Salvar presets
 - (Opcional) enviar convites com nota
+- Usar arquivo de URLs (`.txt`) com uma URL por linha
 
 ## Makefile (execução rápida)
 
@@ -132,6 +138,9 @@ Ou via Makefile:
 ```bash
 make gui
 ```
+
+Guia completo da GUI:
+- `GUI_GUIDE.md`
 
 ## Configuração
 Variáveis de ambiente disponíveis (opcionais):
