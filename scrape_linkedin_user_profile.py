@@ -3,7 +3,7 @@ import logging
 from playwright.async_api import Page
 from bs4 import BeautifulSoup
 
-from .scrape_resource import ScrapeResource
+from scrape_resource import ScrapeResource
 
 logger = logging.getLogger(__name__)
 

@@ -2,7 +2,7 @@ from urllib.parse import quote_plus
 
 from bs4 import BeautifulSoup
 
-from .scrape_resource import ScrapeResource
+from scrape_resource import ScrapeResource
 
 GOOGLE_SEARCH_URL = "https://www.google.com/search?q={query}"
 

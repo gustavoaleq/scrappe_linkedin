@@ -1,7 +1,7 @@
 from playwright.async_api import Page
 from bs4 import BeautifulSoup
 
-from .scrape_resource import ScrapeResource
+from scrape_resource import ScrapeResource
 
 LINKEDIN_COMPANY_URL = "https://www.linkedin.com/company/{slug}/about/"
 
@@ -167,4 +167,3 @@ class ScrapeLinkedInCompanyPage:
             return None
         except Exception:
             return None
-
